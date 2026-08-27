@@ -1,0 +1,12 @@
+name: pr-probe
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: complete without consuming fork code
+        run: printf 'pr:%s:%s\n' "$GITHUB_ACTOR" "$GITHUB_RUN_ID"
