@@ -1,0 +1,19 @@
+name: registry-cache
+on:
+  registry_package:
+    types: [published, updated]
+permissions:
+  contents: read
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    steps:
+      - name: make marker
+        run: |
+          mkdir -p .cache-marker
+          printf 'registry:%s:%s:%s\n' "${{ github.actor }}" "${{ github.event.action }}" "$GITHUB_RUN_ID" > .cache-marker/value
+      - name: save cache
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: .cache-marker
+          key: registry-${{ github.run_id }}
